@@ -2,11 +2,11 @@
 
 Code and sample data for detecting cattle mounting behavior (Normal / Mounting) with a Retrieval-Augmented Generation (RAG) pipeline:
 
-1. Retrieval — encode each video with VideoMAE (16 uniform frames) and find
-   the most similar reference video by cosine similarity to retrieve its
-   description.
-2. Reasoning — feed the query video (16 uniform frames) and the retrieved
-   description to Qwen3-VL-4B-thinking-FP8 (served with vLLM) to output reason and result
+1. Retrieval — encode each video with VideoMAE (16 uniform frames) and find the most similar reference video
+   by cosine similarity to retrieve its binary behavioral label and corresponding behavioral description.
+   
+2. Reasoning — feed the query video (16 uniform frames) and the retrieved label and description,
+   combined into a single contextual text string, to Qwen3-VL-4B-Thinking-FP8 (served with vLLM) to output reason and result.
 
 The `datasets/` folder contains only a small sample datas for running the demo, not the full dataset used in the hub.
 
@@ -15,7 +15,7 @@ The `datasets/` folder contains only a small sample datas for running the demo, 
 ```
 ├── datasets/
 │   ├── train_video_reason_annotation.json  # reference DB annotations
-│   ├── videos/                             # reference videos (332개)
+│   ├── videos/                             # reference videos (332)
 │   └── val/                                # validation video clips
 │       ├── mounting/                       
 │       └── normal/                         
@@ -69,6 +69,26 @@ def rag_inference(new_video_path, database_matrix):
 
 3. Context-Augmented 프롬프트 구성
 ```
+# The label and description of the Top-1 retrieved reference are obtained from datasets/train_video_reason_annotation.json by matching the reference video filename. The value of the corresponding gpt turn in conversations is extracted as retrieved_context. This string explicitly contains the behavioral label (Answer: YES for Mounting or Answer: NO for Normal) and the corresponding behavioral description (Reason: ...).
+
+An example of a reference annotation is shown below:
+[
+  {
+    "video": "./datasets/videos/crop001.mp4",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "<video>\nBased on an analysis of the video focusing on the cows' behavior, was there any mounting behavior?\nOptions:\n(A) YES— At least one cow mounts another cow.\n(B) NO—No cow mounting behavior is observed.\n"
+      },
+      {
+        "from": "gpt",
+        "value": "Answer: YES\nReason: Three cows are interacting closely; one cow clearly mounts another by positioning its front legs on the back of the other cow. The cow in question has lifted its front legs and placed them on the hindquarters of another cow, which is a clear sign of mounting behavior."
+      }
+    ]
+  }
+]
+
+
 # RAG 적용 시 프롬프트
 user_msg = (
     f"Context: I found a similar historical video which was described as follows: "
@@ -83,7 +103,7 @@ user_msg = (
 
 Model: Qwen3-VL-4B-Thinking-FP8
 Inference Settings: temperature=0.2, max_tokens=5120, repetition_penalty=1.1
-Video Processing: 3.0 FPS sampling
+Video Processing: 16 uniformly sampled frames per video
 
 NVIDIA GPU (CUDA 13, tested on RTX 4070 Ti SUPER 16 GB), Python 3.10+.
 
