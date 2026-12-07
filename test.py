@@ -100,7 +100,7 @@ if __name__ == '__main__':
                         "type": "video", 
                         "video": target_full_path,
                         # "max_pixels": 360 * 420,
-                        "fps": 3.0, 
+                        "nframes": 16, 
                     },
                     {"type": "text", "text": user_msg},
                 ]
