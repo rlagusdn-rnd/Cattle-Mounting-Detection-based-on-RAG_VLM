@@ -15,8 +15,8 @@ The full video dataset used in this study is not included in this repository due
 ```
 ├── datasets/
 │   ├── train_video_reason_annotation.json  # reference DB annotations
-│   ├── videos/                             # reference videos (332)
-│   └── val/                                # validation video clips
+│   ├── videos/                             # local reference videos (not included)
+│   └── val/                                # local validation clips (not included)
 │       ├── mounting/                       
 │       └── normal/                         
 ├── weights/
