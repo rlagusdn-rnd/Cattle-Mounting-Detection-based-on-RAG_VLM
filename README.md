@@ -8,7 +8,7 @@ Code and sample data for detecting cattle mounting behavior (Normal / Mounting) 
 2. Reasoning — feed the query video (16 uniform frames) and the retrieved label and description,
    combined into a single contextual text string, to Qwen3-VL-4B-Thinking-FP8 (served with vLLM) to output reason and result.
 
-The `datasets/` folder contains only a small sample datas for running the demo, not the full dataset used in the hub.
+The full video dataset used in this study is not included in this repository due to AI-Hub's data redistribution restrictions. The repository provides the inference code, reference annotations, and experimental results. The directory structure below illustrates the expected local dataset organization.
 
 # Structure
 
