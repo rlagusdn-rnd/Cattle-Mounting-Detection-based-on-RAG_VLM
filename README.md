@@ -10,6 +10,14 @@ Code and sample data for detecting cattle mounting behavior (Normal / Mounting) 
 
 The full video dataset used in this study is not included in this repository due to AI-Hub's data redistribution restrictions. The repository provides the inference code, reference annotations, and experimental results. The directory structure below illustrates the expected local dataset organization.
 
+Before running the inference scripts, users must prepare their own video dataset using legally obtained source recordings.
+Prepare temporally segmented and spatially cropped video clips.
+Place the reference video clips in datasets/videos/.
+Place the evaluation video clips in datasets/val/mounting/ or datasets/val/normal/, according to their behavioral labels.
+Ensure that the reference video filenames match the corresponding entries in datasets/train_video_reason_annotation.json. 
+
+The directory structure represents the expected local dataset organization rather than video files distributed through this repository.
+
 # Structure
 
 ```
