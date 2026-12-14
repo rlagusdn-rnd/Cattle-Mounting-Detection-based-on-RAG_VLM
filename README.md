@@ -1,6 +1,6 @@
 # Cattle Mounting Detection via Retrieval-Augmented Vision-Language Reasoning
 
-Code and sample data for detecting cattle mounting behavior (Normal / Mounting) with a Retrieval-Augmented Generation (RAG) pipeline:
+Code for detecting cattle mounting behavior (Normal / Mounting) with a Retrieval-Augmented Generation (RAG) pipeline:
 
 1. Retrieval — encode each video with VideoMAE (16 uniform frames) and find the most similar reference video
    by cosine similarity to retrieve its binary behavioral label and corresponding behavioral description.
